@@ -1,0 +1,9 @@
+#!/bin/bash
+VOL=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -oP '\d+%' | head -1)
+MUTE=$(pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | grep -o 'yes\|no')
+
+if [ "$MUTE" = "yes" ]; then
+    echo "󰝟 muted"
+else
+    echo "󰕾 ${VOL:-?%}"
+fi
